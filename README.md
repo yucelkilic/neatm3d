@@ -55,8 +55,22 @@ facets that are both lit and visible. Visibility uses the convex-body rule, so c
 - invariance of a sphere under rotation; flux scaling with size and distance; Rayleigh-Jeans limit;
 - energy balance: with `eta = 1` the emitted power equals the absorbed sunlight for a triaxial ellipsoid;
 - mesh silhouette area and volume vs the analytic ellipsoid formulas;
-- reproduction of the published spherical NEATM fits of the Centaur (54598) Bienor (Duffard et al. 2014;
-  Lellouch et al. 2017) from the same flux densities.
+- reproduction of the published NEATM fits of the Centaur (54598) Bienor from the same flux densities: spherical
+  (Duffard et al. 2014; Lellouch et al. 2017) and elliptical, with the shape of Fernández-Valenzuela et al. 2017
+  (Lellouch et al. 2017).
+
+## References
+
+- Brucker, M. J., Grundy, W. M., Stansberry, J. A., et al. 2009, Icarus, 201, 284.
+  [doi:10.1016/j.icarus.2008.12.040](https://doi.org/10.1016/j.icarus.2008.12.040) (phase integral)
+- Duffard, R., Pinilla-Alonso, N., Santos-Sanz, P., et al. 2014, A&A, 564, A92.
+  [doi:10.1051/0004-6361/201322377](https://doi.org/10.1051/0004-6361/201322377) (validation: fluxes, spherical fit)
+- Fernández-Valenzuela, E., Ortiz, J. L., Duffard, R., Morales, N., & Santos-Sanz, P. 2017, MNRAS, 466, 4147.
+  [doi:10.1093/mnras/stw3264](https://doi.org/10.1093/mnras/stw3264) (validation: shape used in the elliptical fit)
+- Harris, A. W. 1998, Icarus, 131, 291.
+  [doi:10.1006/icar.1997.5865](https://doi.org/10.1006/icar.1997.5865) (NEATM)
+- Lellouch, E., Moreno, R., Müller, T., et al. 2017, A&A, 608, A45.
+  [doi:10.1051/0004-6361/201731676](https://doi.org/10.1051/0004-6361/201731676) (validation: spherical and elliptical fits)
 
 ## Citing
 
