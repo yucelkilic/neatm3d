@@ -1,5 +1,7 @@
 # neatm3d
 
+[![tests](https://github.com/yucelkilic/neatm3d/actions/workflows/tests.yml/badge.svg)](https://github.com/yucelkilic/neatm3d/actions/workflows/tests.yml)
+
 The Near-Earth Asteroid Thermal Model (NEATM; Harris 1998) on **spheres, triaxial ellipsoids and convex shape
 models**, with least-squares fitting of size, beaming factor and albedo to thermal flux densities.
 
