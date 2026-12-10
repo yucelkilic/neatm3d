@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use neatm3d in your research, please cite it as below."
+title: "neatm3d: NEATM thermal model on spheres, triaxial ellipsoids and convex shape models"
+type: software
+authors:
+  - family-names: "Kılıç"
+    given-names: "Yücel"
+    affiliation: "Instituto de Astrofísica de Andalucía (CSIC)"
+version: "0.1.0.dev0"
+license: BSD-3-Clause
+repository-code: "https://github.com/yucelkilic/neatm3d"
+keywords:
+  - thermal modelling
+  - NEATM
+  - asteroids
+  - Centaurs
+  - trans-Neptunian objects
+  - shape models

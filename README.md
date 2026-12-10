@@ -58,6 +58,11 @@ facets that are both lit and visible. Visibility uses the convex-body rule, so c
 - reproduction of the published spherical NEATM fits of the Centaur (54598) Bienor (Duffard et al. 2014;
   Lellouch et al. 2017) from the same flux densities.
 
+## Citing
+
+If you use `neatm3d` in published work, please cite it (GitHub: "Cite this repository", or
+`CITATION.cff`). A DOI and the reference paper will be added here.
+
 ## License
 
 BSD 3-Clause.
