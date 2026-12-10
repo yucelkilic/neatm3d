@@ -8,6 +8,7 @@ Lellouch et al. 2017, A&A 608, A45, Table 2: D = 199 +9/-12 km, pV = 4.1 +1.6/-1
 (both: Brucker et al. 2009 phase integral; Lellouch et al. state eps_b = 0.9 or 0.95).
 Published values are Monte Carlo medians; ours is the chi2 minimum, so agreement within 1 sigma is required.
 """
+import numpy as np
 import pytest
 
 import neatm3d as nm
@@ -43,3 +44,34 @@ def test_duffard2014_size_and_albedo_within_1sigma(result):
     D = r.params["scale"] * D0
     assert 198 - 7 <= D <= 198 + 6
     assert 0.043 - 0.012 <= r.params["pV"] <= 0.043 + 0.016
+
+
+# Lellouch et al. 2017, Sect. 3.4: elliptical NEATM with the Fernandez-Valenzuela et al. 2017 shape (b/a = 0.45,
+# c/b = 0.79) and pole; free: shape scale and eta; pV fixed at 0.041. Sub-solar latitudes: Spitzer -29 deg,
+# Herschel -49.5 deg. Result: a, b, c = 144, 65, 51 km (4 % uncertainties), eta = 1.24 +- 0.10.
+# The rotational phase is not known at these epochs, so the flux is averaged over one rotation (observer offset
+# from the Sun by the phase angle in longitude).
+SUBSOLAR_LAT = [-29.0, -29.0, -49.5, -49.5, -49.5]
+
+
+def _dir(lat, lon):
+    la, lo = np.radians(lat), np.radians(lon)
+    return np.array([np.cos(la) * np.cos(lo), np.cos(la) * np.sin(lo), np.sin(la)])
+
+
+def test_lellouch2017_elliptical_within_1sigma():
+    from scipy.optimize import least_squares
+    m0 = nm.ellipsoid(1.0, 0.45, 0.45 * 0.79, 4)
+    lons = np.arange(0.0, 180.0, 10.0)
+
+    def model(p):
+        m = m0.scaled(p[0])
+        return np.array([np.mean([nm.thermal_flux(m, _dir(b, L), _dir(b, L + al), r, d, w, 0.041, p[1], eps=0.9)
+                                  for L in lons]) for (w, f, e, r, d, al), b in zip(DATA, SUBSOLAR_LAT)])
+
+    f = np.array([row[1] for row in DATA])
+    e = np.array([row[2] for row in DATA])
+    res = least_squares(lambda p: (model(p) - f) / e, [140.0, 1.3], x_scale="jac")
+    a, eta = res.x
+    assert 144 * 0.96 <= a <= 144 * 1.04                # 4 % quoted uncertainty
+    assert 1.24 - 0.10 <= eta <= 1.24 + 0.10
